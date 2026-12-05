@@ -869,7 +869,7 @@ const days = {
 const optional = [
   { id: 'o0', name: "Bird - Dog" },
   { id: 'o1', name: "Dead Bug" },
-  { id: 'o2', name: "Deep Squat" },
+  { id: 'o2', name: "Deep Squat", timed: true, durationTrack: true },
   { id: 'o3', name: "Burpee" },
   { id: 'o4', name: "Rope Jumping" },
 ];
@@ -1034,7 +1034,7 @@ function buildDayRecord(dateStr) {
   const record = { date: dateStr, dayType: letter, done };
 
   const durations = {};
-  const durationIds = [...warmup, ...days[letter].exercises].filter(ex => ex.durationTrack).map(ex => ex.id);
+  const durationIds = [...warmup, ...days[letter].exercises, ...optional].filter(ex => ex.durationTrack).map(ex => ex.id);
   durationIds.forEach(id => {
     const val = dayProgress[id + '__duration'];
     if (val) durations[id] = val;
